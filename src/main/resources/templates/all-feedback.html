@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>List of feedbacks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Trainer feedback Records</h2>
+    <a href="/download-excel" class="btn btn-secondary mb-3 text-end">
+        Download Excel
+    </a>
+    <table class="table table-bordered table-striped table-hover">
+        <thead class="table-dark">
+        <tr>
+            <th>Trainer Name</th>
+            <th>Submitted By</th>
+            <th>Topics</th>
+            <th>Concepts</th>
+            <th>Interaction</th>
+            <th>Delivery</th>
+            <th>Overall Rating</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="feedback : ${feedbackList}">
+            <td th:text="${feedback.trainerName}"></td>
+            <td th:text="${feedback.submittedBy}"></td>
+            <td th:text="${feedback.topics}"></td>
+            <td th:text="${feedback.concepts}"></td>
+            <td th:text="${feedback.interaction}"></td>
+            <td th:text="${feedback.delivery}"></td>
+            <td th:text="${feedback.overallRating}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
